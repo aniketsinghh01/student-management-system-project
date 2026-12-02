@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Student Management System</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header id="nav"></header>
+<main>
+  <h1>Dashboard</h1>
+  <div class="cards" id="cards"><div class="muted">Loading...</div></div>
+  <div class="card"><h2>Active students by course</h2>
+    <div class="tablewrap"><table><thead><tr><th>Course</th><th>Active Students</th></tr></thead><tbody id="byCourse"></tbody></table></div></div>
+  <div class="card"><h2>Quick links</h2>
+    <div class="toolbar"><a href="students.html"><button>Manage Students</button></a><a href="attendance.html"><button class="sec">Mark Attendance</button></a>
+    <a href="marks.html"><button class="sec">Enter Marks / Result</button></a></div></div>
+</main>
+<script src="js/api.js"></script><script src="js/app.js"></script>
+<script>
+(async () => {
+  try {
+    const d = await api('/api/dashboard/summary');
+    document.getElementById('cards').innerHTML =
+      [['Students', d.students], ['Courses', d.courses], ['Departments', d.departments], ['Subjects', d.subjects]].map(([l, n]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('') +
+      `<div class="stat warn"><div class="n">${d.low_attendance}</div><div class="l">Students below 75% attendance</div></div>`;
+    document.getElementById('byCourse').innerHTML = d.by_course.map(c => `<tr><td>${esc(c.course_code)}</td><td>${c.students}</td></tr>`).join('') || '<tr><td colspan="2" class="empty">No courses yet</td></tr>';
+  } catch (e) { document.getElementById('cards').innerHTML = `<div class="card">${esc(e.message)}</div>`; }
+})();
+</script></body></html>

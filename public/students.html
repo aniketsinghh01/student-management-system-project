@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students - Student Management System</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header id="nav"></header>
+<main>
+  <h1>Students</h1>
+  <div class="card">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search name, roll no or e-mail" style="flex:1;min-width:200px">
+      <select id="fCourse"></select><select id="fSem"></select>
+      <select id="fStatus"><option value="">All status</option><option>Active</option><option>Inactive</option></select>
+      <select id="fSort"><option value="roll_no">Sort: Roll No</option><option value="first_name">Sort: Name</option><option value="semester">Sort: Semester</option><option value="admission_date">Sort: Admission date</option></select>
+      <select id="fOrder"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+      <button id="btnAdd">+ Add Student</button>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Roll No</th><th>Name</th><th>Course</th><th>Sem</th><th>E-mail</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div>
+    <div class="pager"><span id="info"></span><button class="sec small" id="prev">Previous</button><button class="sec small" id="next">Next</button></div>
+  </div>
+</main>
+
+<dialog id="dlg"><form id="form" novalidate>
+  <h2 id="dlgTitle">Add Student</h2>
+  <input type="hidden" id="student_id">
+  <div class="grid2">
+    <label>Roll Number <span class="req">*</span><input id="roll_no" maxlength="20"><span class="err" data-for="roll_no"></span></label>
+    <label>E-mail <span class="req">*</span><input id="email" type="email" maxlength="100"><span class="err" data-for="email"></span></label>
+    <label>First Name <span class="req">*</span><input id="first_name" maxlength="50"><span class="err" data-for="first_name"></span></label>
+    <label>Phone<input id="phone" type="tel" maxlength="10" placeholder="10 digits"><span class="err" data-for="phone"></span></label>
+    <label>Last Name<input id="last_name" maxlength="50"><span class="err" data-for="last_name"></span></label>
+    <label>Date of Birth<input id="dob" type="date"><span class="err" data-for="dob"></span></label>
+    <label>Course <span class="req">*</span><select id="course_id"></select><span class="err" data-for="course_id"></span></label>
+    <label>Gender<select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select><span class="err" data-for="gender"></span></label>
+    <label>Semester <span class="req">*</span><select id="semester"></select><span class="err" data-for="semester"></span></label>
+    <label>Admission Date<input id="admission_date" type="date"><span class="err" data-for="admission_date"></span></label>
+    <label>Status<select id="status"><option>Active</option><option>Inactive</option></select></label>
+    <label class="full">Address<textarea id="address" rows="2" maxlength="255"></textarea></label>
+  </div>
+  <div class="actions"><button type="button" class="sec" id="btnReset">Reset</button><button type="button" class="sec" id="btnCancel">Cancel</button><button type="submit" id="btnSave">Save</button></div>
+</form></dialog>
+
+<script src="js/api.js"></script><script src="js/app.js"></script><script src="js/students.js"></script>
+</body></html>
